@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Расписание 8 В</title>
+<meta name="claude:search" content="Живое расписание уроков 8 В на неделю. Тёмный минималистичный стиль со светящимися сферами, как обои. Таймер до звонка, прогресс дня, отметки домашки, шутки, секретный режим.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:#050506;color:#f2f4f7;font-family:-apple-system,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;overflow-x:hidden;position:relative}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;transition:box-shadow 1s}
+.o1{width:120vw;max-width:620px;aspect-ratio:1;left:50%;top:-18vw;transform:translateX(-50%);background:radial-gradient(circle at 50% 100%,#000 38%,#4a4f55 78%,#e8ecef 99%,#fff 100%);box-shadow:0 0 90px rgba(255,255,255,.14);opacity:.7;animation:fl 9s ease-in-out infinite}
+.o2{width:120vw;max-width:620px;aspect-ratio:1;left:50%;top:44vh;transform:translateX(-50%);background:radial-gradient(circle at 50% 0%,#9aa0a6 0%,#2a2d31 55%,#050506 80%);box-shadow:0 -6px 70px rgba(255,255,255,.1);opacity:.4;animation:fl 11s ease-in-out infinite reverse}
+.ultra .o1{box-shadow:0 0 140px #7c5cff}.ultra .o2{box-shadow:0 -6px 120px #00d4ff}
+@keyframes fl{50%{transform:translateX(-50%) translateY(18px)}}
+.st{position:fixed;width:2px;height:2px;border-radius:50%;background:#fff;z-index:0;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.05}50%{opacity:.9}}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:22px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:15px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;margin:0;color:#cfd3d8}
+.ring{width:38px;height:38px;border-radius:50%;border:3px dotted #fff;display:grid;place-items:center;animation:spin 20s linear infinite}
+.ring i{width:16px;height:16px;border-radius:50%;border:4px solid #fff;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.clock{margin:22px 0 4px;font-size:64px;font-weight:200;letter-spacing:-.03em;line-height:1;text-shadow:0 0 40px rgba(255,255,255,.35);user-select:none}
+.clock s{text-decoration:none;font-size:26px;color:#8b9097;margin-left:6px}
+.date{color:#9aa0a6;font-size:14px;margin-bottom:16px}
+.g{border:1px solid rgba(255,255,255,.12);background:rgba(12,12,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px}
+.hero{display:flex;align-items:center;gap:16px;padding:16px;margin-bottom:12px}
+.pr{position:relative;width:96px;height:96px;flex:none}
+.pr svg{transform:rotate(-90deg)}
+.pr .e{position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+.hl{flex:1;min-width:0}
+.hl small{display:block;font-size:11px;letter-spacing:.2em;color:#9aa0a6;text-transform:uppercase;font-weight:600}
+.hl b{display:block;font-size:20px;font-weight:600;margin:3px 0}
+.hl span{font-size:30px;font-weight:200;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 4px 12px}
+.bar div{height:100%;background:#f2f4f7;border-radius:9px;box-shadow:0 0 14px #fff;transition:width .6s}
+.cap{display:flex;justify-content:space-between;font-size:12px;color:#8b9097;margin:-6px 6px 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:11px 0;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfd3d8;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+.tab.on{background:#f2f4f7;color:#050506;box-shadow:0 0 26px rgba(255,255,255,.4)}
+.tab.today:not(.on){border-color:#fff}
+.joke{padding:14px 16px;font-size:15px;margin-bottom:12px;cursor:pointer}
+.joke b{display:block;font-size:11px;letter-spacing:.2em;color:#9aa0a6;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px}
+.l{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;animation:in .45s both;transition:.25s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.n{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:17px;flex:none}
+.t{flex:1;font-size:17px;font-weight:500;min-width:0}
+.t small{display:block;font-size:12px;color:#8b9097;font-weight:400;margin-top:2px}
+.r{font-size:13px;color:#cfd3d8;border:1px solid rgba(255,255,255,.2);padding:4px 10px;border-radius:99px;flex:none}
+.ck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);flex:none;display:grid;place-items:center;font-size:13px;color:#050506}
+.l.hw .ck{background:#f2f4f7;box-shadow:0 0 12px #fff}
+.l.hw .t{text-decoration:line-through;opacity:.55}
+.l.now{background:#f2f4f7;color:#050506;box-shadow:0 0 34px rgba(255,255,255,.45)}
+.l.now .n,.l.now .r,.l.now .ck{border-color:#050506;color:#050506}.l.now .t small{color:#444}
+.l.now.hw .ck{background:#050506;color:#fff}
+.l.done{opacity:.35}
+.week{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;margin-top:12px;font-size:13px;color:#cfd3d8}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4)}
+.dots i.f{background:#fff;box-shadow:0 0 10px #fff}.dots i.c{border-color:#fff;animation:tw 1.6s infinite}
+.foot{margin-top:14px;text-align:center;color:#8b9097;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:#f2f4f7;color:#050506;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:9;transition:.35s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="wrap">
+<header><h1>8 В · расписание</h1><div class="ring"><i></i></div></header>
+<div class="clock" id="clock">--:--</div>
+<div class="date" id="date"></div>
+<div class="g hero">
+ <div class="pr"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><circle id="arc" cx="48" cy="48" r="42" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="263.9" stroke-dashoffset="263.9" style="filter:drop-shadow(0 0 6px #fff);transition:stroke-dashoffset .9s"/></svg><div class="e" id="he">🌙</div></div>
+ <div class="hl"><small id="hs">Сейчас</small><b id="hb">—</b><span id="ht"></span></div>
+</div>
+<div class="bar"><div id="bar" style="width:0"></div></div>
+<div class="cap"><span id="c1"></span><span id="c2"></span></div>
+<div class="tabs" id="tabs"></div>
+<div class="g joke" id="jk"><b id="jt"></b><span id="jx"></span></div>
+<div class="list" id="list"></div>
+<div class="g week"><span id="wk"></span><div class="dots" id="dots"></div></div>
+<div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var E="английский яз.";
+var IC={"Классный час":"🗣️","Геометрия":"📐","Алгебра":"➗","Физкультура":"🏃","Технология":"🛠️","Биология":"🧬","ОБЗР":"🧯","Информатика":"💻","Химия":"🧪","Физика":"⚡","Русский яз.":"✍️","История":"🏛️","География":"🌍","Литература":"📖","Музыка":"🎧","Вероятность и стат.":"🎲"};IC[E]="🇬🇧";
+var D=[
+{n:"Пн",f:"Понедельник",j:["Классный час в начале недели — босс первого уровня 💀","Понедельник — это просто вторник, который опоздал.","Заряд 100%. К 4-му уроку будет 12%. Береги."],
+ l:[["Классный час",""],["Геометрия","11"],[E,"1а/15/18а"],["Физкультура",""],["Технология",""],["Алгебра","11"],["Биология","26"]]},
+{n:"Вт",f:"Вторник",j:["ОБЗР первым: если что — ты уже знаешь, как выжить 🧯","Информатика — единственный урок, где можно сказать «у меня всё зависло» и это правда.","Вторник: уже не понедельник, ещё не среда. Живём."],
+ l:[["ОБЗР","24а"],["Информатика","23"],["Алгебра","11"],["Химия","22"],["Физика","20"],[E,"1а/15/18а"]]},
+{n:"Ср",f:"Среда",j:["Русский дважды — слова закончатся раньше, чем день ✍️","Середина недели. Дальше только вниз по склону к пятнице.","Вероятность и статистика: шанс, что сегодня спросят именно тебя — 1 из 25."],
+ l:[["Русский яз.","12"],["История","16"],[E,"1а/15/18а"],["Химия","22"],["Русский яз.","12"],["География","6"],["Вероятность и стат.","11"]]},
+{n:"Чт",f:"Четверг",j:["Почти пятница. Физра есть — день спасён 🏃","Четверг — пятница на минималках.","Литература + история: сегодня ты немного писатель-историк."],
+ l:[["Русский яз.","12"],["История","4"],[E,"1а/15/18а"],["Физкультура",""],["Литература","12"],["Биология","26"],["Геометрия","11"]]},
+{n:"Пт",f:"Пятница",j:["Последний рывок. Музыка в конце — награда за выживание 🎧","Пятница: тело в школе, душа уже на выходных.","Ещё 7 уроков и ты свободен как ветер 🌬️"],
+ l:[["История","10"],["Физика","20"],[E,"1а/15/18а"],["Литература","12"],["Алгебра","11"],["География","6"],["Музыка","34"]]}
+];
+var P=[["8:30","9:10"],["9:20","10:00"],["10:20","11:00"],["11:20","12:00"],["12:20","13:00"],["13:20","14:00"],["14:10","14:50"]];
+var $=function(i){return document.getElementById(i)};
+var cur=0,ji=0,hw={},taps=0;
+try{hw=JSON.parse(localStorage.getItem("hw8v")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("hw8v",JSON.stringify(hw))}catch(e){}}
+function mins(s){var a=s.split(":");return +a[0]*60+ +a[1]}
+function tdy(){var d=new Date().getDay();return d>=1&&d<=5?d-1:-1}
+function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";setTimeout(function(){e.className="toast"},1800)}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function stars(){for(var i=0;i<36;i++){var s=document.createElement("div");s.className="st";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*100+"vh";s.style.animationDelay=Math.random()*3+"s";document.body.appendChild(s)}}
+function hero(){
+ var now=new Date(),t=tdy(),sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds(),arc=$("arc"),L=263.9;
+ var s="Сейчас",b="—",tm="",e="🌙",pct=0,done=0,tot=0;
+ if(t===-1){s="Выходные";b="Школы нет";tm="🛋️";e="🎮"}
+ else{
+  var day=D[t];tot=day.l.length;
+  var st=mins(P[0][0])*60,en=mins(P[tot-1][1])*60;
+  if(sec<st){s="До школы";b=day.l[0][0];tm=fmt(st-sec);e="😴"}
+  else if(sec>=en){s="На сегодня всё";b="Свобода";tm="✨";e="🎉";done=tot;pct=1}
+  else{
+   var f=false;
+   for(var i=0;i<tot;i++){
+    var a=mins(P[i][0])*60,z=mins(P[i][1])*60;
+    if(sec>=a&&sec<z){s="Урок "+(i+1)+" · до звонка";b=day.l[i][0];tm=fmt(z-sec);e=IC[day.l[i][0]];pct=(sec-a)/(z-a);done=i;f=true;break}
+    if(sec<a){s="Перемена · до урока "+(i+1);b=day.l[i][0];tm=fmt(a-sec);e="☕";pct=1-(a-sec)/((a-mins(P[i-1][1])*60)||600);done=i;f=true;break}
+   }
+  }
+ }
+ $("hs").textContent=s;$("hb").textContent=b;$("ht").textContent=tm;$("he").textContent=e;
+ arc.style.strokeDashoffset=L*(1-pct);
+ var dp=tot?Math.min(1,(done+(pct>0&&pct<1&&s.indexOf("Урок")===0?pct:0))/tot):0;
+ $("bar").style.width=(dp*100)+"%";
+ $("c1").textContent=t===-1?"":"День пройден на "+Math.round(dp*100)+"%";
+ $("c2").textContent=t===-1?"":(sec<mins(P[0][0])*60?"Начало в "+P[0][0]:"Конец в "+P[tot-1][1]);
+}
+function render(){
+ var t=tdy(),now=new Date(),m=now.getHours()*60+now.getMinutes(),day=D[cur];
+ var tb=$("tabs");tb.innerHTML="";
+ D.forEach(function(d,i){var b=document.createElement("button");b.className="tab"+(i===cur?" on":"")+(i===t?" today":"");b.textContent=d.n;b.onclick=function(){cur=i;ji=0;render()};tb.appendChild(b)});
+ $("jt").textContent=day.f+" · "+day.l.length+" ур. · тап = ещё шутка";
+ $("jx").textContent=day.j[ji%day.j.length];
+ var h="";
+ day.l.forEach(function(x,i){
+  var st="";
+  if(cur===t){var a=mins(P[i][0]),e=mins(P[i][1]);if(m>=a&&m<e)st=" now";else if(m>=e)st=" done"}
+  var k=cur+":"+i;if(hw[k])st+=" hw";
+  var g=x[0]===E;
+  h+='<div class="g l'+st+'" data-k="'+k+'" style="animation-delay:'+i*50+'ms"><div class="n">'+IC[x[0]]+'</div><div class="t">'+x[0]+'<small>'+P[i][0]+' – '+P[i][1]+(g?' · группа '+x[1]:'')+'</small></div>'+(g?'':'<div class="r">'+(x[1]?'каб. '+x[1]:'зал')+'</div>')+'<div class="ck">'+(hw[k]?'✓':'')+'</div></div>';
+ });
+ $("list").innerHTML=h;
+ var els=document.querySelectorAll(".l");
+ for(var i=0;i<els.length;i++)els[i].onclick=function(){var k=this.getAttribute("data-k");hw[k]=!hw[k];if(!hw[k])delete hw[k];save();if(hw[k])toast("ДЗ сделано ✓");render()};
+ var tot=0,dn=0,dots="";
+ D.forEach(function(d,i){tot+=d.l.length;var c="";if(t===-1||i<t){dn+=d.l.length;c="f"}else if(i===t){var q=0;for(var j=0;j<d.l.length;j++)if(m>=mins(P[j][1]))q++;dn+=q;c=q===d.l.length?"f":"c"}dots+='<i class="'+c+'"></i>'});
+ $("dots").innerHTML=dots;
+ $("wk").textContent="Неделя: "+dn+" из "+tot+" уроков";
+ var f=$("foot");
+ if(t===-1)f.textContent="Выходной. Ты в безопасности 🌙";
+ else{var nd=D[(t+1)%5];f.textContent=t===4?"До выходных: осталось продержаться сегодня 💪":"Завтра: "+nd.l.length+" ур., первый — "+nd.l[0][0]+" в "+P[0][0]}
+}
+$("jk").onclick=function(){ji++;$("jx").textContent=D[cur].j[ji%D[cur].j.length]};
+$("clock").onclick=function(){taps++;setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;var u=document.body.classList.toggle("ultra");toast(u?"Режим ультра включён 🌌":"Режим ультра выключен")}};
+function tick(){
+ var d=new Date(),p=function(n){return(n<10?"0":"")+n};
+ $("clock").innerHTML=p(d.getHours())+":"+p(d.getMinutes())+"<s>"+p(d.getSeconds())+"</s>";
+ $("date").textContent=d.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ hero();
+}
+var t0=tdy();cur=t0===-1?0:t0;
+stars();tick();render();
+setInterval(tick,1000);setInterval(render,30000);
+</script>
+</body>
+</html>
